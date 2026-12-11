@@ -1,9 +1,0 @@
-*.bak
-*.bak
-*.bak
-*.sql
-*.log
-serve.py
-dbg.js
-nohup.out
-.env
