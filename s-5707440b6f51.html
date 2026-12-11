@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; frame-src 'none'">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>إدارة العملاء</title>
+<style>
+:root{--pri:#c2410c;--bg:#faf7f5;--sf:#fff;--tx:#2a1d16;--mu:#7a6a60;--bd:#eadfd8}
+@media (prefers-color-scheme:dark){:root{--bg:#17110d;--sf:#221914;--tx:#f3ebe6;--mu:#b3a299;--bd:#3d2e25}}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Tahoma,Arial,sans-serif}
+body{background:var(--bg);color:var(--tx);padding:16px}
+.box{max-width:720px;margin:0 auto;background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:18px;margin-bottom:14px}
+h1{font-size:1.2rem;margin-bottom:6px}h2{font-size:1rem;margin-bottom:8px}
+input,select{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font-size:.9rem;margin-top:8px}
+.btn{padding:9px 14px;border:0;border-radius:10px;background:var(--pri);color:#fff;font-weight:700;cursor:pointer;margin-top:10px}
+.btn.d{background:#c0392b}.btn.g{background:transparent;color:var(--tx);border:1px solid var(--bd)}
+.item{background:var(--bg);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-top:10px}
+.mu{color:var(--mu);font-size:.85rem;margin-top:4px;word-break:break-all}
+.acts{display:flex;gap:8px;flex-wrap:wrap}.acts .btn{flex:1;min-width:90px}
+.st{font-weight:700}.st.ok{color:#15803d}.st.bad{color:#c0392b}
+pre{white-space:pre-wrap;word-break:break-all;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px;margin-top:8px;font-size:.85rem}
+.toast{position:fixed;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#c0392b;color:#fff;padding:12px;border-radius:12px;text-align:center;font-size:.9rem}
+.toast.ok{background:var(--pri)}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="box"><h1>إدارة العملاء</h1><div class="mu">سجّل الدخول أولاً من <a href="admin.html">admin.html</a> بحساب المدير العام، ثم افتح هذه الصفحة.</div></div>
+<div class="box"><h2>إضافة عميل جديد</h2>
+<input id="id" placeholder="رابط المتجر (إنجليزي): pizza-ali" dir="ltr" maxlength="39">
+<input id="em" type="email" placeholder="إيميل العميل" dir="ltr">
+<select id="kd"><option value="shop">متجر / مطعم</option><option value="booking">حجوزات (فندق / صالون / عيادة)</option></select>
+<input id="dy" type="number" value="30" min="1" max="400" placeholder="أيام الاشتراك">
+<button class="btn" id="mk">إنشاء الحساب والمتجر</button>
+<div id="res" hidden><pre id="cred"></pre><button class="btn g" id="cp">نسخ بيانات الدخول</button></div></div>
+<div class="box"><h2>العملاء</h2><div id="list" class="mu">جارٍ التحميل...</div></div>
+<div class="toast" id="toast" hidden></div>
+<script src="config.js"></script>
+<script src="super.js"></script>
+</body>
+</html>
