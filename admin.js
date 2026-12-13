@@ -297,7 +297,7 @@ function actionCard(n) {
   });
   c.appendChild(b); $('chat').appendChild(c); c.scrollIntoView({block: 'end'});
 }
-async function fetchWithTimeout(url, opt, ms = 15000) {
+async function fetchWithTimeout(url, opt, ms = 45000) {
   const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), ms);
   try { return await fetch(url, {...opt, signal: ctl.signal}); }
   finally { clearTimeout(tm); }
