@@ -315,10 +315,10 @@ async function askAI(text) {
       headers: {apikey: KEY, Authorization: 'Bearer ' + await token(), 'Content-Type': 'application/json'},
       body: JSON.stringify({messages: chatHist.slice(-10), context: {site: {kind: SROW && SROW.kind, type: S.type || ''}, settings: eff, products: (ps || []).slice(0, 60)}})
     });
-    let d = {}; try { d = await r.json(); } catch (e) {}
+    const raw = await r.text(); let d = {}; try { d = JSON.parse(raw); } catch (e) { d = { reply: raw }; }
     if (r.status === 404) throw new Error('المساعد غير مفعّل بعد (لم يُنشأ ملف assistant في Supabase).');
     if (!r.ok) throw new Error('تعذّر الاتصال بالمساعد' + (d.error ? ': ' + d.error : ' (خطأ ' + r.status + ')'));
-    wait.textContent = d.reply || '...'; chatHist.push({role: 'assistant', content: d.reply || ''});
+    wait.textContent = d.reply || d.message || d.text || (raw ? raw : '[رد فارغ من السيرفر]'); chatHist.push({role: 'assistant', content: d.reply || ''});
     for (const a of (Array.isArray(d.actions) ? d.actions : []).slice(0, 5)) { const n = normAction(a); if (n) actionCard(n); }
   } catch (e) { wait.textContent = e.name === 'AbortError' ? 'انتهت مهلة انتظار المساعد، حاول مرة أخرى.' : e.message; wait.classList.add('err'); chatHist.pop(); }
   $('ai_send').disabled = false;
