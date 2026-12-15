@@ -45,8 +45,12 @@ async function load() {
       b1.addEventListener('click', async () => { try { await call('/rest/v1/rpc/super_extend', {p_id: c.id, p_days: 30}); say('تم التمديد', true); load(); } catch (e) { say(e.message); } });
       b2.addEventListener('click', async () => { try { await call('/rest/v1/rpc/super_set_active', {p_id: c.id, p_active: !c.active}); load(); } catch (e) { say(e.message); } });
       b3.addEventListener('click', () => copy(base() + 'index.html?s=' + encodeURIComponent(c.slug || c.id)));
-      const b4 = el('button', 'btn g', c.ai_daily > 0 ? 'ذكاء: ' + c.ai_daily + '/يوم (إيقاف)' : 'تفعيل الذكاء (15/يوم)');
-      b4.addEventListener('click', async () => { try { await call('/rest/v1/rpc/super_set_ai', {p_id: c.id, p_limit: c.ai_daily > 0 ? 0 : 15}); load(); } catch (e) { say(e.message); } });
+      const b4 = el('button', 'btn g', 'رصيد الذكاء: ' + (c.ai_credits || 0) + ' · مجاني: ' + (c.ai_free_left ?? 4) + ' (+)');
+      b4.addEventListener('click', async () => {
+        const n = parseInt(prompt('كم رصيداً تضيف لهذا العميل؟ (سالب للخصم)', '10') || '', 10);
+        if (!n || n < -1000 || n > 5000) return;
+        try { const r = await call('/rest/v1/rpc/super_add_credits', {p_id: c.id, p_n: n}); say('الرصيد الآن: ' + r, true); load(); } catch (e) { say(e.message); }
+      });
       const b5 = el('button', 'btn g', 'تغيير الرابط'), b6 = el('button', 'btn g', 'رابط عشوائي');
       b5.addEventListener('click', async () => {
         const v = (prompt('الرابط الجديد (حروف إنجليزية صغيرة وأرقام و - ، من 3 إلى 30):', '') || '').trim().toLowerCase();
